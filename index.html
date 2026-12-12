@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morant Bay High School | SIS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-card">
+      <div class="school-mark">MB</div>
+      <p class="eyebrow">MORANT BAY HIGH SCHOOL</p>
+      <h1>Student Information System</h1>
+      <p class="muted">Sign in to your school portal.</p>
+
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" required autocomplete="username"
+               placeholder="Enter your username">
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required
+               autocomplete="current-password" placeholder="Enter your password">
+
+        <button class="primary-btn" type="submit">Sign In</button>
+      </form>
+
+      <div class="auth-links">
+        <button class="text-btn" onclick="showAuthPage('recovery')">
+          Forgot your login?
+        </button>
+        <span>·</span>
+        <button class="text-btn" onclick="showAuthPage('register')">
+          Student registration
+        </button>
+      </div>
+      <p id="loginMessage" class="message"></p>
+    </section>
+  </main>
+
+  <main id="registerScreen" class="auth-screen hidden">
+    <section class="auth-card">
+      <button class="back-btn" onclick="showAuthPage('login')">← Back to login</button>
+      <p class="eyebrow">MORANT BAY HIGH SCHOOL</p>
+      <h1>Student Registration</h1>
+      <p class="muted">Submit your information for administrator approval.</p>
+
+      <form id="registerForm">
+        <label for="regFirstName">First name</label>
+        <input id="regFirstName" required>
+
+        <label for="regLastName">Last name</label>
+        <input id="regLastName" required>
+
+        <label for="regUsername">Choose a username</label>
+        <input id="regUsername" required minlength="4">
+
+        <label for="regPassword">Create a password</label>
+        <input id="regPassword" type="password" required minlength="8">
+
+        <p class="notice">
+          Your demonstration account will be assigned Grade 10, 11, or 12
+          automatically. Your registration must be approved by an administrator.
+        </p>
+
+        <button class="primary-btn" type="submit">Submit Registration</button>
+      </form>
+      <p id="registerMessage" class="message"></p>
+    </section>
+  </main>
+
+  <main id="recoveryScreen" class="auth-screen hidden">
+    <section class="auth-card">
+      <button class="back-btn" onclick="showAuthPage('login')">← Back to login</button>
+      <p class="eyebrow">ACCOUNT ASSISTANCE</p>
+      <h1>Recover Your Account</h1>
+      <p class="muted">
+        Submit a request. A school administrator must verify your identity
+        before authorizing a password reset.
+      </p>
+
+      <form id="recoveryForm">
+        <label for="recoveryUsername">Your username</label>
+        <input id="recoveryUsername" required>
+
+        <label for="recoveryStudentId">Student ID</label>
+        <input id="recoveryStudentId" required
+               placeholder="Enter the ID provided by your school">
+
+        <label for="recoveryReason">What do you need help with?</label>
+        <select id="recoveryReason" required>
+          <option value="Forgot password">I forgot my password</option>
+          <option value="Forgot username">I forgot my username</option>
+          <option value="Cannot access account">I cannot access my account</option>
+        </select>
+
+        <button class="primary-btn" type="submit">Submit Recovery Request</button>
+      </form>
+
+      <p class="notice">
+        Do not submit someone else's student ID. The school must verify
+        the request before approving it.
+      </p>
+      <p id="recoveryMessage" class="message"></p>
+
+      <hr>
+
+      <h2 class="small-heading">Have an administrator-issued reset code?</h2>
+      <form id="resetForm">
+        <label for="resetUsername">Username</label>
+        <input id="resetUsername" required>
+
+        <label for="resetCode">One-time reset code</label>
+        <input id="resetCode" required>
+
+        <label for="newPassword">New password</label>
+        <input id="newPassword" type="password" required minlength="8">
+
+        <button class="primary-btn secondary-btn" type="submit">
+          Reset Password
+        </button>
+      </form>
+      <p id="resetMessage" class="message"></p>
+    </section>
+  </main>
+
+  <main id="appScreen" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="school-mark small-mark">MB</div>
+        <div>
+          <strong>Morant Bay High</strong>
+          <small>School Information System</small>
+        </div>
+      </div>
+
+      <div class="user-summary">
+        <div class="avatar" id="userInitials">MB</div>
+        <div>
+          <strong id="sidebarName">User</strong>
+          <small id="sidebarRole">Role</small>
+        </div>
+      </div>
+
+      <nav id="sideNav"></nav>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MORANT BAY HIGH SCHOOL</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <span class="role-pill" id="topRole">Student</span>
+      </header>
+
+      <div id="pageContent" class="page-content"></div>
+      <footer>Morant Bay High School · Student Information System</footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
